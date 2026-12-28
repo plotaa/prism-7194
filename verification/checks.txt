@@ -1,0 +1,75 @@
+Prism | BA-218/270 | 7194 | v1
+766ab5699cce44ac62392803eced519ab4980a5f
+
+Windows / fresh Blender 4.5.10 LTS portable profile / output excerpts
+Only the command and result lines relevant to this check are shown. Absolute local paths omitted.
+
+python restore.py
+Archives verified: 42
+Files verified: 223 (222 SHA-256 entries and SHA256SUMS.txt)
+Frames verified: 192 RGB16 PNG, 1280x720, 24 fps, 8 seconds
+Open Prism/07_output/Prism.mp4 or Prism/01_project/Prism.blend
+
+ffprobe -v error -count_frames -show_entries stream=codec_type,codec_name,width,height,avg_frame_rate,nb_read_frames,duration -of default=noprint_wrappers=1 07_output/Prism.mp4
+codec_name=h264
+codec_type=video
+width=1280
+height=720
+avg_frame_rate=24/1
+duration=8.000000
+nb_read_frames=192
+
+01_check
+blender -b --factory-startup --disable-autoexec --offline-mode Prism.blend --python-exit-code 2 -P check.py
+Checked 192 frames, 83 weighted meshes, 4 blended, impacts at [153, 156, 159, 162, 165, 168, 171] min rim margin 0.03796105086803436
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Blender quit
+Exit 0
+
+02_render
+blender -b --factory-startup --disable-autoexec --offline-mode Prism.blend --python-exit-code 2 -P render.py -- final SH010 SH020 SH030 SH040 SH050
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Blender quit
+Exit 0
+
+03_scene
+Info: No missing files
+PRISM FX {'Prism fan': 3, 'Shattering seal': 4, 'Fan / ': 7, 'Tail / ': 7, 'Impact / ': 7, 'Seal / ': 7, 'Sun splinter': 63, 'Dial pulse': 7}
+PRISM AUDIT PASS 15 83 288 [['R_LAYERS', 'GLARE'], ['GLARE', 'COMPOSITE']]
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Blender quit
+Exit 0
+
+05_Colour
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+PRISM EDIT PASS Colour frame 73 lens 48.0 emission [1.0, 0.012000000104308128, 0.05000000074505806, 1.0]
+Blender quit
+Exit 0
+
+06_ColourAndLens
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+PRISM EDIT PASS ColourAndLens frame 73 lens 40.0 emission [1.0, 0.012000000104308128, 0.05000000074505806, 1.0]
+Blender quit
+Exit 0
+
+04_failure
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+AssertionError: (10, 6, 0.010201478376984596)
+Blender quit
+Exit 2
+
+The Early copy is intentionally incorrect. Its exit status must be 2.
+The release file was not modified.
+Prism.blend SHA-256 acbf21400980a05b5af5242f1035cb955951a519af0c21d7a87b362d4595c6d1
+
+Independent Ubuntu run
+https://github.com/plotaa/prism-7194/actions/runs/52270244138
+5a2a4cff830fb3e0c973aec80ec24be9109152de
+1 Set up job / success
+2 Fetch anonymously and verify the 42 delivery archives / success
+3 Verify the official Blender 4.5.10 LTS binary / success
+4 Check all 192 frames and seven impacts in a writable copy / success
+5 Open the blend alone and check dependencies, nodes and sockets / success
+6 Render the original split and reopen the colour and lens changes / success
+7 Confirm an early seventh target fails and that the original is unchanged / success
+8 Complete job / success

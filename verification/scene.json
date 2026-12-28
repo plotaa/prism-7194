@@ -1,0 +1,139 @@
+{
+  "version": "4.5.10 LTS",
+  "frames": [
+    1,
+    192
+  ],
+  "fps": 24,
+  "objects": 669,
+  "materials": 24,
+  "actions": 117,
+  "missing_files_operator": [
+    "FINISHED"
+  ],
+  "external_paths": 0,
+  "linked_libraries": 0,
+  "file_images": 0,
+  "external_fonts": 0,
+  "cache_files": 0,
+  "movieclips": 0,
+  "audio_files": 0,
+  "volumes": 0,
+  "text_modules": 0,
+  "external_driver_scripts": 0,
+  "relative_render_output": true,
+  "cameras": [
+    1,
+    45,
+    81,
+    116,
+    152
+  ],
+  "compositor": [
+    [
+      "R_LAYERS",
+      "GLARE"
+    ],
+    [
+      "GLARE",
+      "COMPOSITE"
+    ]
+  ],
+  "charge_material": [
+    [
+      "BSDF_PRINCIPLED",
+      "OUTPUT_MATERIAL"
+    ]
+  ],
+  "bones": 15,
+  "skinned_meshes": 83,
+  "weighted_vertices": 10246,
+  "multibone_vertices": 288,
+  "sockets": {
+    "FX / Grip.L": "hand.L",
+    "FX / Nock.R": "hand.R"
+  },
+  "bow_constraint": "FX / Grip.L",
+  "curves": {
+    "Prism fan": 3,
+    "Shattering seal": 4,
+    "Fan / ": 7,
+    "Tail / ": 7,
+    "Impact / ": 7,
+    "Seal / ": 7,
+    "Sun splinter": 63,
+    "Dial pulse": 7
+  },
+  "hand_travel_m": 0.697447,
+  "split_max_error_m": 0.0,
+  "fan_separation_m": 0.7528559726595219,
+  "impacts": [
+    {
+      "index": 0,
+      "frame": 153,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    },
+    {
+      "index": 1,
+      "frame": 156,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    },
+    {
+      "index": 2,
+      "frame": 159,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    },
+    {
+      "index": 3,
+      "frame": 162,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    },
+    {
+      "index": 4,
+      "frame": 165,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    },
+    {
+      "index": 5,
+      "frame": 168,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    },
+    {
+      "index": 6,
+      "frame": 171,
+      "error_m": 0.0,
+      "fragments": 9,
+      "pulse_energy": 63.0
+    }
+  ],
+  "edit": {
+    "frame": 73,
+    "camera": "SH020 | Draw",
+    "original_mm": 48.0,
+    "original_emission_rgba": [
+      0.03688944876194,
+      0.5840784311294556,
+      0.9473065137863159,
+      1.0
+    ],
+    "edited_emission_rgba": [
+      1.0,
+      0.012000000104308128,
+      0.05000000074505806,
+      1.0
+    ],
+    "edited_mm": 40.0
+  }
+}
