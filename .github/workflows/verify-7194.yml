@@ -1,0 +1,95 @@
+name: Verify Prism v1 on a clean Linux host
+'on':
+  push:
+    branches: [verify-7194-v1]
+    paths:
+      - .github/workflows/verify-7194.yml
+      - verification/audit_scene.py
+permissions: {}
+jobs:
+  reopen:
+    if: github.repository == 'plotaa/prism-7194'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DELIVERY: 766ab5699cce44ac62392803eced519ab4980a5f
+      BLENDER: blender-4.5.10-linux-x64
+    steps:
+      - name: Fetch anonymously and verify the 42 delivery archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -sm
+          python3 --version
+          curl -fsSL --retry 3 --max-time 300 --proto '=https' --proto-redir '=https' "https://codeload.github.com/plotaa/prism-7194/zip/$DELIVERY" -o delivery.zip
+          unzip -q delivery.zip
+          cd "prism-7194-$DELIVERY"
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 56
+          sha256sum --check <<'SHA'
+          6e83e33939639e4631e2e1a60c7781c5f0e543e37fd8740b2629a0e075239674  restore.py
+          7b32b1362f21307aa95f20a73c2d22d8a64adfdfd9fd03a1284bbebf54086441  PACKS.csv
+          4c5f6e9a9c58c862a9b5983ef3c70216bdb1b95fe343241e20e541898f5d3cad  Prism_7194.zip
+          SHA
+          python3 -I restore.py
+          cd Prism
+          sha256sum --check --quiet SHA256SUMS.txt
+          sha256sum --check <<'SHA'
+          acbf21400980a05b5af5242f1035cb955951a519af0c21d7a87b362d4595c6d1  01_project/Prism.blend
+          e6db5cb5979ef0b1257cf31d05b1ab5d21da0a9c5ac505f38735b3fd0bb41434  01_project/check.py
+          fd7a76e99b90dddc97a2a91a94b9cf27616fd2639ba09bc80704f87e8d2ba778  07_output/Prism.mp4
+          SHA
+      - name: Verify the official Blender 4.5.10 LTS binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 300 --proto '=https' --proto-redir '=https' "https://download.blender.org/release/Blender4.5/$BLENDER.tar.xz" -o engine.tar.xz
+          echo '198a4248b38899af661aa9241cebd746394eaddbfafbeb53152440de80b118f7  engine.tar.xz' | sha256sum -c -
+          tar -xf engine.tar.xz
+          echo "$PWD/$BLENDER" >> "$GITHUB_PATH"
+          "$PWD/$BLENDER/blender" --version
+      - name: Check all 192 frames and seven impacts in a writable copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r "prism-7194-$DELIVERY/Prism/01_project" inspect
+          cd inspect
+          blender -b --factory-startup --disable-autoexec --offline-mode Prism.blend --python-exit-code 2 -P check.py | tee checks.txt
+          grep -F 'Checked 192 frames, 83 weighted meshes, 4 blended, impacts at [153, 156, 159, 162, 165, 168, 171]' checks.txt
+      - name: Open the blend alone and check dependencies, nodes and sockets
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 90 --proto '=https' --proto-redir '=https' "https://raw.githubusercontent.com/plotaa/prism-7194/$GITHUB_SHA/verification/audit_scene.py" -o audit_scene.py
+          echo '4b9b040d0b302c8a79078f65d7c7aded4daa969c3c9c05450c239e548b7618bb  audit_scene.py' | sha256sum -c -
+          mkdir standalone
+          cp inspect/Prism.blend standalone/
+          cd standalone
+          test "$(find . -type f | wc -l)" -eq 1
+          blender -b --factory-startup --disable-autoexec --offline-mode Prism.blend --python-exit-code 2 -P ../audit_scene.py -- ../edits audit | tee ../audit.log
+          grep -F 'PRISM AUDIT PASS' ../audit.log
+          cat ../edits/scene.json
+      - name: Render the original split and reopen the colour and lens changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender -b --factory-startup --disable-autoexec --offline-mode standalone/Prism.blend -o "$PWD/split_" -F PNG -f 106 -- --cycles-device CPU > frame.log
+          test -s split_0106.png
+          file split_0106.png
+          for mode in Colour ColourAndLens; do
+            blender -b --factory-startup --disable-autoexec --offline-mode "edits/$mode.blend" --python-exit-code 2 -P audit_scene.py -- edits "$mode" > "$mode.log"
+            grep -F "PRISM EDIT PASS $mode frame 73" "$mode.log"
+            test -s "edits/$mode.png"
+            file "edits/$mode.png"
+          done
+          ! cmp -s edits/Colour.png edits/ColourAndLens.png
+      - name: Confirm an early seventh target fails and that the original is unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          code=0
+          blender -b --factory-startup --disable-autoexec --offline-mode edits/Early.blend --python-exit-code 2 -P inspect/check.py > bad.log 2>&1 || code=$?
+          test "$code" -eq 2
+          grep -F 'seal.scale.x' bad.log
+          grep -F 'AssertionError' bad.log
+          echo 'acbf21400980a05b5af5242f1035cb955951a519af0c21d7a87b362d4595c6d1  standalone/Prism.blend' | sha256sum -c -
+          echo "Verified publicly retrievable delivery $DELIVERY."
