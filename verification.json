@@ -1,0 +1,27 @@
+{
+  "sha256": "acbf21400980a05b5af5242f1035cb955951a519af0c21d7a87b362d4595c6d1",
+  "frames": 192,
+  "markers": [
+    1,
+    45,
+    81,
+    116,
+    152
+  ],
+  "bones": 15,
+  "skinned": 83,
+  "multi_weight": 4,
+  "external_files": 0,
+  "release": 82,
+  "split": 106,
+  "hit_frames": [
+    153,
+    156,
+    159,
+    162,
+    165,
+    168,
+    171
+  ],
+  "target_base_margin": 0.03796
+}

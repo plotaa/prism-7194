@@ -1,0 +1,9 @@
+项目,文件,类别,来源,权利依据,署名,外部依赖
+7194,01_project/Prism.blend,弓手建模与蒙皮骨骼,JuneStudio-07 本题 AI 辅助自制,RIGHTS.md,无额外要求,无
+7194,01_project/Prism.blend,弓箭与特效曲线、材质、合成节点和灯光,JuneStudio-07 本题 AI 辅助自制,RIGHTS.md,无额外要求,无
+7194,01_project/Prism.blend,神殿、河流、日晷靶面、动作及相机,JuneStudio-07 本题 AI 辅助自制,RIGHTS.md,无额外要求,无
+7194,01_project/check.py,动作及工程核验,JuneStudio-07 自制,RIGHTS.md,无额外要求,本地 Blender 4.5.10
+7194,01_project/render.py,逐镜渲染,JuneStudio-07 共用自制工具适配,RIGHTS.md,无额外要求,本地 Blender 4.5.10
+7194,04_render,逐镜图像,本工程渲染,RIGHTS.md,无额外要求,无
+7194,07_output 和 08_preview,成片与逐镜预览,本工程渲染图像编码,RIGHTS.md,无额外要求,无
+7194,全片,第三方素材,无第三方素材,不涉及第三方许可证,无,无

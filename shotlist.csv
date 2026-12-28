@@ -1,0 +1,6 @@
+shot,start,end,frames,fps,duration_seconds,camera,action,output
+SH010,1,44,44,24,1.833333,SH010 | The bow,The bow,04_render/SH010/PA_####.png
+SH020,45,80,36,24,1.500000,SH020 | Draw,Draw,04_render/SH020/PA_####.png
+SH030,81,115,35,24,1.458333,SH030 | Release and split,Release and split,04_render/SH030/PA_####.png
+SH040,116,151,36,24,1.500000,SH040 | Seven arcs,Seven arcs,04_render/SH040/PA_####.png
+SH050,152,192,41,24,1.708333,SH050 | The sundial,The sundial,04_render/SH050/PA_####.png
